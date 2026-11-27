@@ -164,7 +164,6 @@ nav.site ul a:hover::after { transform: scaleX(1); }
   object-fit: cover;
   object-position: 50% calc(var(--py) * 100%);
 }
-.cover-veil { display: none; }
 .cover-name {
   position: absolute;
   left: 0;
@@ -195,20 +194,11 @@ nav.site ul a:hover::after { transform: scaleX(1); }
   margin-top: 0;
   padding-bottom: 8px;
 }
+/* script.js starts the frame as a thin bar around the name, centred on the
+   screen, and opens it to the full picture as the page scrolls. */
 .scrolly .cover { width: min(100%, calc((100svh - 64px - 40px) * 16 / 9)); }
-/* script.js sizes each layer to the whole photo so pulling back has more to show */
-.scrolly .cover-stack .layer {
-  inset: auto;
-  object-fit: fill;
-  transform-origin: 50% 0;
-}
+.scrolly .cover-stack { bottom: auto; }
 .scrolly .full { opacity: 0; }
-.scrolly .cover-veil {
-  display: block;
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(16, 22, 18, 0.5), rgba(16, 22, 18, 0.18) 70%);
-}
 
 /* The first name is two faces of a turning block: Siqi on the front, Andrew underneath. */
 .scrolly .cover-name .first {
@@ -235,15 +225,15 @@ nav.site ul a:hover::after { transform: scaleX(1); }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 5%;
+  bottom: 28px;
   margin: 0;
   text-align: center;
-  color: #fff;
-  font-size: clamp(11px, 1.1cqw, 13px);
+  color: var(--muted);
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.cover-hint span { display: block; opacity: 0.85; }
+.cover-hint span { display: block; }
 .scrolly .cover-hint span::after {
   content: "";
   display: block;
@@ -639,7 +629,6 @@ footer a { color: var(--muted); }
   .cover-name .first,
   .cover-name .last { display: block; }
   .scrolly .cover-name .first { display: table; margin: 0 auto; }
-  .cover-hint { font-size: 11px; }
 
   /* On a phone the greeting comes first, then the photo, then the rest */
   .hello {

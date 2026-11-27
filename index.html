@@ -28,9 +28,9 @@
   <!--
     Cover: the name sits between the photo and a cut-out of the person, so the head
     passes in front of the letters. All photo layers must stay the same size and crop.
-    While scrolling (script.js), "Siqi" turns into "Andrew", the photo pulls back and
-    the person rises into place. Without JavaScript, or with reduced motion, the page
-    shows the finished picture.
+    While scrolling (script.js), the picture opens from a thin bar around the name,
+    "Siqi" turns into "Andrew" and the person rises into place. Without JavaScript, or
+    with reduced motion, the page shows the finished picture.
   -->
   <header id="top" class="cover-scroll">
     <div class="cover-sticky">
@@ -39,15 +39,14 @@
           <img class="layer plate" src="images/hero-garden-plate.webp" width="1800" height="2070" alt="">
           <img class="layer full" src="images/hero-garden.webp" width="1800" height="2070"
                alt="Siqi walking along a garden path at the Jardins de Métis" fetchpriority="high">
-          <div class="cover-veil"></div>
           <h1 class="cover-name" aria-label="Siqi (Andrew) Lyu">
             <span class="first" aria-hidden="true"><span class="face siqi">Siqi</span><span class="face andrew">Andrew</span></span>
             <span class="last" aria-hidden="true">Lyu</span>
           </h1>
           <img class="layer cut" src="images/hero-garden-cutout.webp" width="1800" height="2070" alt="">
         </div>
-        <p class="cover-hint" aria-hidden="true"><span>Scroll</span></p>
       </div>
+      <p class="cover-hint" aria-hidden="true"><span>Scroll</span></p>
     </div>
   </header>
 
