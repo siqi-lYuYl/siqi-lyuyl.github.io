@@ -1,64 +1,280 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2706
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
-
-\f0\fs24 \cf0 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siqi Lyu | Personal Website</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siqi (Andrew) Lyu</title>
+  <meta name="description" content="Siqi (Andrew) Lyu, Computer Engineering student at McGill University working on neurotechnology, machine learning and research hardware.">
+  <meta name="color-scheme" content="light dark">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Siqi Lyu </h1>
-        <p>Welcome to my personal website! Explore my projects, skills, and how to reach me.</p>
+  <nav class="site" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Siqi Lyu</a>
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#honours">Honours</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top" class="wrap">
+    <header class="hero">
+      <figure class="portrait reveal">
+        <img src="photo.jpg" alt="Portrait of Siqi Lyu" width="400" height="500"
+             onerror="this.closest('.hero').classList.add('no-photo'); this.parentNode.remove();">
+      </figure>
+      <div class="intro">
+        <h1 class="reveal" style="--d: 60ms">Siqi (Andrew) Lyu</h1>
+        <p class="role reveal" style="--d: 140ms">B.Eng. Computer Engineering, minor in Mathematics<br>McGill University</p>
+        <div class="bio reveal" style="--d: 220ms">
+          <p>
+            I am a third-year engineering student at McGill (2024 to 2028, expected), with a
+            CGPA of 3.90/4.0 and a place on the Dean's Honour List. I am interested in machine
+            learning, neurotechnology and hardware for research.
+          </p>
+          <p>
+            Outside the lab I climb, cycle and run, and I have travelled to more than 40 countries.
+          </p>
+        </div>
+        <p class="contact reveal" style="--d: 300ms">
+          <a href="mailto:siqi.lyu@mail.mcgill.ca">siqi.lyu@mail.mcgill.ca</a>
+          <a href="https://github.com/siqi-lyuyl">GitHub</a>
+        </p>
+      </div>
     </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>I'm a Computer Engineering student at McGill University. Here’s a little about my journey and what drives me.</p>
-    </section>
+    <!--
+      Each work item has a picture on the left. To swap a drawing for a real photo or
+      screenshot, replace the <svg> with:
+        <img src="images/NAME.jpg" alt="What the picture shows" loading="lazy">
+      Pictures are shown at 16:10 and cropped to fit.
+    -->
 
-    <section id="skills">
-        <h2>Skills</h2>
-        <ul>
-            <li>Skill 1</li>
-            <li>Skill 2</li>
-            <li>Skill 3</li>
-        </ul>
+    <section id="research">
+      <h2 class="reveal">Research</h2>
+
+      <article class="work reveal">
+        <div class="media">
+          <!-- TODO (Andrew): replace with a photo of the setup when you have one. -->
+          <svg class="art pong" viewBox="0 0 240 150" role="img" aria-label="Illustration of a game of Pong">
+            <rect class="frame" x="14" y="14" width="212" height="122" rx="6"/>
+            <path class="net" d="M120 22 V128"/>
+            <rect class="paddle paddle-l" x="0" y="-13" width="4" height="26" rx="2"/>
+            <rect class="paddle paddle-r" x="0" y="-13" width="4" height="26" rx="2"/>
+            <circle class="ball" r="3.5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="meta">Sep 2026 – Present · McGill NeuroTech · Student researcher</p>
+          <h3>Brain on Chips</h3>
+          <p>
+            A low-cost replication of DishBrain, in which in-vitro neuron cultures learn to play
+            Pong and recognise letters through feedback. I am building the Raspberry Pi Pico
+            environmental control system.
+          </p>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="media">
+          <!-- TODO (Andrew): replace with the photo from the LinkedIn post (save it as images/tms.jpg). -->
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-label="Illustration of a single monophasic magnetic pulse">
+            <text class="cap" x="20" y="28">Monophasic pulse</text>
+            <path class="axis" d="M20 112 H222"/>
+            <path class="trace draw" pathLength="1"
+                  d="M20 112 H52 C60 112 64 40 76 40 C96 40 118 104 150 110 C170 113 190 112 222 112"/>
+            <text class="cap" x="222" y="128" text-anchor="end">time</text>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="meta">Oct 2025 – Sep 2026 · McGill NeuroTech · Team member</p>
+          <h3>Low-cost Transcranial Magnetic Stimulation</h3>
+          <p>
+            A monophasic TMS research prototype built for under $700 USD in parts.
+            Pickup-coil field mapping agreed with a clinical system to within 5.55%.
+            I am a co-author on the preprint.
+          </p>
+          <p class="cite">
+            Lapatrie, M., Isetani, Y., Puvirajan, J., Catanzaro, A., <strong>Lyu, S.</strong>,
+            Nguyen, H.C., Mathieu, W., et al. Low-cost TMS: Transcranial Magnetic Stimulation
+            for Less Than $1000. <em>bioRxiv</em>, 2026.
+          </p>
+          <p class="actions">
+            <a class="btn primary" href="https://doi.org/10.64898/2026.08.25.747050">Read the preprint <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </article>
     </section>
 
     <section id="projects">
-        <h2>Projects</h2>
-        <div class="project">
-            <h3>Project 1</h3>
-            <p>Brief description of what the project is and your role in it.</p>
-            <a href="https://github.com/yourusername/project1" target="_blank">View on GitHub</a>
+      <h2 class="reveal">Projects</h2>
+
+      <!-- TODO (Andrew): confirm the date, the event, your role and what you built. -->
+      <article class="work reveal">
+        <a class="media" href="https://codejam-rouge.vercel.app/" tabindex="-1" aria-hidden="true">
+          <img src="images/ram.jpg" alt="" width="800" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <p class="meta">2026 · CodeJam · Browser game</p>
+          <h3>R.A.M. (Random Access Monster)</h3>
+          <p>
+            An atmospheric game that runs in the browser: you steer a boat through a rainy night
+            toward a lighthouse. Best played with headphones.
+          </p>
+          <p class="actions">
+            <a class="btn primary" href="https://codejam-rouge.vercel.app/">Play the game <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
-        <div class="project">
-            <h3>Project 2</h3>
-            <p>Brief description of another project.</p>
-            <a href="https://github.com/yourusername/project2" target="_blank">View on GitHub</a>
+      </article>
+
+      <article class="work reveal">
+        <a class="media" href="https://github.com/siqi-lyuyl/AW2BikeComputer" tabindex="-1" aria-hidden="true">
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-label="Diagram: Apple Watch sends heart rate to iPhone, which sends it to a bike computer over Bluetooth">
+            <!-- Watch -->
+            <rect class="soft" x="32" y="36" width="16" height="78" rx="4"/>
+            <rect class="device" x="24" y="54" width="32" height="40" rx="9"/>
+            <path class="pulse" d="M29 74 h6 l2 -7 l3 14 l3 -10 l2 3 h6"/>
+            <!-- iPhone -->
+            <rect class="device" x="106" y="45" width="28" height="58" rx="5"/>
+            <path class="soft" d="M116 50 H124"/>
+            <!-- Bike computer -->
+            <rect class="device" x="178" y="52" width="44" height="44" rx="7"/>
+            <rect class="soft" x="184" y="58" width="32" height="24" rx="2"/>
+            <path class="pulse" d="M187 71 h5 l2 -6 l3 12 l3 -9 l2 3 h7"/>
+            <path class="soft" d="M190 89 H196 M204 89 H210"/>
+            <!-- Links -->
+            <path class="flow" d="M60 74 H102"/>
+            <path class="flow" d="M138 74 H174"/>
+            <text class="cap" x="81" y="66" text-anchor="middle">live</text>
+            <text class="cap" x="156" y="66" text-anchor="middle">BLE</text>
+            <!-- Labels -->
+            <text class="label" x="40" y="132" text-anchor="middle">Watch</text>
+            <text class="label" x="120" y="132" text-anchor="middle">iPhone</text>
+            <text class="label" x="200" y="132" text-anchor="middle">Bike computer</text>
+          </svg>
+        </a>
+        <div class="body">
+          <p class="meta">Sep – Oct 2026 · Personal project · Swift</p>
+          <h3>HR Echo</h3>
+          <p>
+            An iPhone and Apple Watch app that streams live heart rate to a bike computer.
+            The watch runs a HealthKit workout session and the phone advertises the standard
+            Bluetooth heart rate service, so Garmin, Wahoo and Hammerhead units pair with it
+            like an ordinary chest strap.
+          </p>
+          <p class="actions">
+            <a class="btn" href="https://github.com/siqi-lyuyl/AW2BikeComputer">Source <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
+      </article>
+
+      <article class="work reveal">
+        <a class="media" href="https://github.com/siqi-lyuyl/TimeLine" tabindex="-1" aria-hidden="true">
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-label="Chart: review intervals grow from 20 minutes to 31 days over eight reviews">
+            <text class="cap" x="20" y="24">Review interval</text>
+            <path class="axis" d="M20 132 H222"/>
+            <path class="trace draw" pathLength="1"
+                  d="M30 120 L56.4 107.1 L82.9 81.6 L109.3 70 L135.7 62 L162.1 49.1 L188.6 39.4 L215 30"/>
+            <g class="dots">
+              <circle cx="30" cy="120" r="2.4"/><circle cx="56.4" cy="107.1" r="2.4"/>
+              <circle cx="82.9" cy="81.6" r="2.4"/><circle cx="109.3" cy="70" r="2.4"/>
+              <circle cx="135.7" cy="62" r="2.4"/><circle cx="162.1" cy="49.1" r="2.4"/>
+              <circle cx="188.6" cy="39.4" r="2.4"/><circle cx="215" cy="30" r="2.4"/>
+            </g>
+            <text class="label" x="36" y="128">20 min</text>
+            <text class="label" x="114" y="82">1 day</text>
+            <text class="label" x="222" y="20" text-anchor="end">31 days</text>
+            <text class="cap" x="20" y="145">1st review</text>
+            <text class="cap" x="222" y="145" text-anchor="end">8th review</text>
+          </svg>
+        </a>
+        <div class="body">
+          <p class="meta">Sep 2026 · Personal project · Swift, TypeScript</p>
+          <h3>TimeLine</h3>
+          <p>
+            A task planner that schedules study tasks on a spaced-repetition memory curve and
+            keeps a journal for tasks that wait on other people. It has a native iOS client in
+            SwiftUI and a local-first web client in React that share the same model.
+          </p>
+          <p class="actions">
+            <a class="btn" href="https://github.com/siqi-lyuyl/TimeLine">Source <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="media">
+          <!-- TODO (Andrew): replace with a photo of the ground station or the drone. -->
+          <svg class="art" viewBox="0 0 240 150" role="img" aria-label="Diagram: drone sends data over a radio link to an Arduino ground station, which drives a live display of altitude, speed and tilt">
+            <!-- Drone -->
+            <path class="device-line" d="M36 38 L60 62 M60 38 L36 62"/>
+            <circle class="soft" cx="36" cy="38" r="7"/><circle class="soft" cx="60" cy="38" r="7"/>
+            <circle class="soft" cx="36" cy="62" r="7"/><circle class="soft" cx="60" cy="62" r="7"/>
+            <rect class="device" x="43" y="45" width="10" height="10" rx="2"/>
+            <!-- Ground station -->
+            <rect class="device" x="94" y="86" width="52" height="30" rx="4"/>
+            <text class="label" x="120" y="104" text-anchor="middle">Arduino</text>
+            <!-- Live display -->
+            <rect class="device" x="166" y="34" width="58" height="82" rx="4"/>
+            <text class="cap" x="173" y="52">Altitude</text>
+            <rect class="track" x="173" y="56" width="44" height="3" rx="1.5"/>
+            <rect class="bar bar-1" x="173" y="56" width="44" height="3" rx="1.5"/>
+            <text class="cap" x="173" y="76">Speed</text>
+            <rect class="track" x="173" y="80" width="44" height="3" rx="1.5"/>
+            <rect class="bar bar-2" x="173" y="80" width="44" height="3" rx="1.5"/>
+            <text class="cap" x="173" y="100">Tilt</text>
+            <rect class="track" x="173" y="104" width="44" height="3" rx="1.5"/>
+            <rect class="bar bar-3" x="173" y="104" width="44" height="3" rx="1.5"/>
+            <!-- Links -->
+            <path class="flow" d="M60 70 L98 84"/>
+            <path class="flow" d="M148 100 H162"/>
+            <!-- Labels -->
+            <text class="label" x="48" y="90" text-anchor="middle">Drone</text>
+            <text class="label" x="120" y="134" text-anchor="middle">Ground station</text>
+            <text class="label" x="195" y="134" text-anchor="middle">Live display</text>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="meta">Sep 2024 – May 2025 · McGill Drones and Vertical Flight Society · Team member</p>
+          <h3>Firefighting Drone Ground Station</h3>
+          <p>
+            Worked on the Arduino ground station, the drone-to-ground data link, and a real-time
+            interface showing altitude, speed and tilt.
+          </p>
+        </div>
+      </article>
     </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Feel free to reach out through any of the channels below:</p>
-        <ul>
-            <li>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></li>
-            <li>LinkedIn: <a href="https://www.linkedin.com/in/yourusername" target="_blank">Your LinkedIn</a></li>
-            <li>GitHub: <a href="https://github.com/yourusername" target="_blank">Your GitHub</a></li>
-        </ul>
+    <section id="skills">
+      <h2 class="reveal">Skills</h2>
+      <dl class="rows">
+        <div class="entry reveal"><dt class="when">Languages</dt><dd>Python, Java, C, SQL, Bash</dd></div>
+        <div class="entry reveal"><dt class="when">Machine learning</dt><dd>PyTorch, scikit-learn, NumPy, pandas</dd></div>
+        <div class="entry reveal"><dt class="when">Hardware</dt><dd>Arduino, Raspberry Pi Pico, oscilloscope, circuit prototyping, Onshape</dd></div>
+      </dl>
     </section>
 
-    <footer>
-        <p>© Siqi Lyu | Made with ❤ for the web</p>
-    </footer>
+    <section id="honours">
+      <h2 class="reveal">Honours</h2>
+      <dl class="rows">
+        <div class="entry reveal"><dt class="when">2025</dt><dd>J.B. Woodyatt Scholarship, Electrical and Computer Engineering</dd></div>
+        <div class="entry reveal"><dt class="when">2025</dt><dd>Engineering Faculty Award</dd></div>
+        <div class="entry reveal"><dt class="when">2024</dt><dd>Governor General's Award, valedictorian</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Siqi Lyu, 2026</span>
+    <a href="#top">Back to top</a>
+  </footer>
 </body>
 </html>
