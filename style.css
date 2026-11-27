@@ -8,6 +8,7 @@
   --line: #cdc9bf;
   --accent: #35606f;
   --panel: #f2f0eb;
+  --paper: #f2f0eb; /* background for white figures */
 
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -25,6 +26,7 @@
     --line: #4a4843;
     --accent: #9bc1cf;
     --panel: #1c1c1a;
+    --paper: #e8e6e0; /* same as the text colour */
   }
 }
 
@@ -260,6 +262,15 @@ h3 {
   object-fit: cover;
   transition: transform 1.2s var(--ease);
 }
+/* Figures on a white background (like a paper figure) are shown whole, not cropped,
+   on a warm off-white panel. "multiply" turns the figure's own white into the panel colour. */
+.media.figure {
+  background: var(--paper);
+  padding: 0 3%;
+  isolation: isolate;
+}
+.media.figure img { object-fit: contain; mix-blend-mode: multiply; }
+
 .work:hover .media { border-color: var(--line); }
 .work:hover .media img { transform: scale(1.04); }
 
