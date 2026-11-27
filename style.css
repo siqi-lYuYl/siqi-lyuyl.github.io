@@ -138,52 +138,183 @@ nav.site ul a.active { color: var(--text); }
 nav.site ul a.active::after,
 nav.site ul a:hover::after { transform: scaleX(1); }
 
-/* ---------- Hero ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 48px;
-  align-items: start;
-  padding: 88px 0 8px;
+/* ---------- Cover: name behind the person ---------- */
+/* Without the scroll effect this is a plain picture under the nav. */
+.cover-sticky {
+  max-width: 1180px;
+  margin: 8px auto 0;
+  padding: 0 24px;
 }
-.hero.no-photo { grid-template-columns: 1fr; }
+.cover {
+  --py: 0.42; /* vertical crop of the photo; script.js reads it too */
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1b1f1a;
+  container-type: inline-size;
+}
+.cover-stack { position: absolute; inset: 0; }
+.cover-stack .layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% calc(var(--py) * 100%);
+}
+.cover-veil { display: none; }
+.cover-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14.5%;
+  margin: 0;
+  text-align: center;
+  font: 500 16.5cqw/1 var(--serif);
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+.cover-name .first,
+.cover-name .last { display: inline-block; }
+.cover-name .siqi { display: none; }
+.cover-hint { display: none; }
 
-.portrait { margin: 0; }
-.portrait img {
+/* Scroll version: the header is tall and the picture stays pinned while it plays. */
+.scrolly.cover-scroll { height: 250vh; }
+.scrolly .cover-sticky {
+  position: sticky;
+  top: 64px;
+  display: flex;
+  align-items: center;
+  height: calc(100vh - 64px);
+  height: calc(100svh - 64px);
+  margin-top: 0;
+  padding-bottom: 8px;
+}
+.scrolly .cover { width: min(100%, calc((100svh - 64px - 40px) * 16 / 9)); }
+/* script.js sizes each layer to the whole photo so pulling back has more to show */
+.scrolly .cover-stack .layer {
+  inset: auto;
+  object-fit: fill;
+  transform-origin: 50% 0;
+}
+.scrolly .full { opacity: 0; }
+.scrolly .cover-veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(16, 22, 18, 0.5), rgba(16, 22, 18, 0.18) 70%);
+}
+
+/* The first name is two faces of a turning block: Siqi on the front, Andrew underneath. */
+.scrolly .cover-name .first {
+  position: relative;
+  vertical-align: top;
+  perspective: 9em;
+  text-align: center;
+}
+.scrolly .cover-name .face {
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 50% -0.5em;
+}
+.scrolly .cover-name .andrew {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotateX(-90deg);
+}
+
+.scrolly .cover-hint {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5%;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(11px, 1.1cqw, 13px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cover-hint span { display: block; opacity: 0.85; }
+.scrolly .cover-hint span::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin: 10px auto 0;
+  background: currentColor;
+  transform-origin: top;
+  animation: hint 2.2s var(--ease) infinite;
+}
+@keyframes hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---------- Hello ---------- */
+.hello {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 44px;
+  align-items: center;
+  margin-top: 88px;
+}
+.hello-photo {
+  margin: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.hello-photo img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  border-radius: 6px;
 }
-
-h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.3rem, 6vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  margin: 0 0 14px;
+.typed {
+  margin: 0 0 18px;
+  min-height: 1.05em;
+  font: 400 clamp(2.3rem, 5.4vw, 3.2rem)/1.05 var(--serif);
+  letter-spacing: -0.02em;
 }
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 5px;
+  vertical-align: -0.06em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
 .role {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.6;
-  margin-bottom: 28px;
 }
 
-.bio p {
-  font-size: 1.02rem;
-  max-width: 60ch;
+.hello-body p { max-width: 60ch; }
+.welcome {
+  margin-top: 0;
+  font: 400 1.35rem/1.4 var(--serif);
+  color: var(--muted);
 }
 
 .contact {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 28px;
-  margin-top: 22px;
+  margin-top: 18px;
   font-size: 0.92rem;
 }
 
@@ -441,8 +572,27 @@ footer a { color: var(--muted); }
 }
 .js h2.reveal.in::after { transform: scaleX(1); }
 
-.js .portrait.reveal { transform: translateY(14px) scale(0.985); }
-.js .portrait.reveal.in { transform: none; }
+/* Cover: no fade-in animations here. In Chrome, a fading element around the
+   turning name (which uses 3D transforms) can stop the name from being drawn.
+   The scroll sequence is the cover's motion. */
+
+/* Hello: the greeting types out, then the photo comes up, then the rest fades in */
+.js .hello-photo {
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+  transition: opacity 0.9s ease, transform 1.2s var(--ease);
+}
+.js .hello.photo-in .hello-photo { opacity: 1; transform: none; }
+.js .hello-body > * {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease, transform 0.9s var(--ease);
+}
+.js .hello.typed-done .hello-body > * { opacity: 1; transform: none; }
+.js .hello.typed-done .hello-body > :nth-child(2) { transition-delay: 0.25s; }
+.js .hello.typed-done .hello-body > :nth-child(3) { transition-delay: 0.4s; }
+.js .hello.typed-done .hello-body > :nth-child(4) { transition-delay: 0.55s; }
+.js .hello.typed-done .hello-body > :nth-child(5) { transition-delay: 0.7s; }
 
 /* Chart lines draw themselves in when their item scrolls into view */
 .js .art .draw {
@@ -457,11 +607,13 @@ footer a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal,
-  .js .portrait.reveal {
+  .js .hello-photo,
+  .js .hello-body > * {
     opacity: 1;
     transform: none;
     transition: none;
   }
+  .caret { animation: none; }
   .js h2.reveal::after { transform: none; transition: none; }
   a, nav.site, nav.site ul a::after, .btn .arrow, .media, .media img { transition: none; }
   .work:hover .media img, .btn:hover .arrow { transform: none; }
@@ -476,12 +628,28 @@ footer a { color: var(--muted); }
 
   nav.site ul { gap: 18px; }
 
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 48px;
+  .cover-sticky { padding: 0 12px; }
+  .cover { --py: 0.2; aspect-ratio: 4 / 5; border-radius: 12px; }
+  .scrolly .cover { width: min(100%, calc((100svh - 64px - 32px) * 4 / 5)); }
+  .cover-name {
+    top: 24%;
+    font-size: 23cqw;
+    line-height: 0.92;
   }
-  .portrait { width: 140px; }
+  .cover-name .first,
+  .cover-name .last { display: block; }
+  .scrolly .cover-name .first { display: table; margin: 0 auto; }
+  .cover-hint { font-size: 11px; }
+
+  /* On a phone the greeting comes first, then the photo, then the rest */
+  .hello {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .hello-text { display: contents; }
+  .typed { order: -1; margin-bottom: 0; }
+  .hello-photo { max-width: 260px; }
 
   section { margin-top: 80px; }
 

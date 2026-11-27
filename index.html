@@ -25,16 +25,43 @@
     </div>
   </nav>
 
-  <main id="top" class="wrap">
-    <header class="hero">
-      <figure class="portrait reveal">
-        <img src="photo.jpg" alt="Portrait of Siqi Lyu" width="400" height="500"
-             onerror="this.closest('.hero').classList.add('no-photo'); this.parentNode.remove();">
+  <!--
+    Cover: the name sits between the photo and a cut-out of the person, so the head
+    passes in front of the letters. All photo layers must stay the same size and crop.
+    While scrolling (script.js), "Siqi" turns into "Andrew", the photo pulls back and
+    the person rises into place. Without JavaScript, or with reduced motion, the page
+    shows the finished picture.
+  -->
+  <header id="top" class="cover-scroll">
+    <div class="cover-sticky">
+      <div class="cover">
+        <div class="cover-stack">
+          <img class="layer plate" src="images/hero-garden-plate.webp" width="1800" height="2070" alt="">
+          <img class="layer full" src="images/hero-garden.webp" width="1800" height="2070"
+               alt="Siqi walking along a garden path at the Jardins de Métis" fetchpriority="high">
+          <div class="cover-veil"></div>
+          <h1 class="cover-name" aria-label="Siqi (Andrew) Lyu">
+            <span class="first" aria-hidden="true"><span class="face siqi">Siqi</span><span class="face andrew">Andrew</span></span>
+            <span class="last" aria-hidden="true">Lyu</span>
+          </h1>
+          <img class="layer cut" src="images/hero-garden-cutout.webp" width="1800" height="2070" alt="">
+        </div>
+        <p class="cover-hint" aria-hidden="true"><span>Scroll</span></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="about" class="hello">
+      <figure class="hello-photo">
+        <img src="images/hello.webp" width="1000" height="1000" loading="lazy"
+             alt="Siqi waving in the rain on a rocky coast">
       </figure>
-      <div class="intro">
-        <h1 class="reveal" style="--d: 60ms">Siqi (Andrew) Lyu</h1>
-        <p class="role reveal" style="--d: 140ms">B.Eng. Computer Engineering, minor in Mathematics<br>McGill University</p>
-        <div class="bio reveal" style="--d: 220ms">
+      <div class="hello-text">
+        <p class="typed" aria-label="Hi, I'm Andrew."><span class="out" aria-hidden="true">Hi, I'm Andrew.</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="hello-body">
+          <p class="welcome">Welcome to my page.</p>
+          <p class="role">B.Eng. Computer Engineering, minor in Mathematics · McGill University</p>
           <p>
             I am a third-year engineering student at McGill (2024 to 2028, expected), with a
             CGPA of 3.90/4.0 and a place on the Dean's Honour List. I am interested in machine
@@ -43,13 +70,13 @@
           <p>
             Outside the lab I climb, cycle and run, and I have travelled to more than 40 countries.
           </p>
+          <p class="contact">
+            <a href="mailto:siqi.lyu@mail.mcgill.ca">siqi.lyu@mail.mcgill.ca</a>
+            <a href="https://github.com/siqi-lyuyl">GitHub</a>
+          </p>
         </div>
-        <p class="contact reveal" style="--d: 300ms">
-          <a href="mailto:siqi.lyu@mail.mcgill.ca">siqi.lyu@mail.mcgill.ca</a>
-          <a href="https://github.com/siqi-lyuyl">GitHub</a>
-        </p>
       </div>
-    </header>
+    </section>
 
     <!--
       Each work item has a picture on the left. To swap a drawing for a real photo or
